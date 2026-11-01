@@ -1,0 +1,43 @@
+---
+title: 'Finding my way back to writing'
+summary: 'A first post to check that everything works: headings, lists, links, quotes and code.'
+publishedAt: '2026-10-31'
+image: '/images/posts/hello-world.png'
+tags: [personal, technical]
+draft: true
+---
+
+This is an example post. It exists so you can see how the site renders a real
+article, and so share previews have something to show. Replace it, or set
+`draft: true` to hide it in production.
+
+## Why write at all
+
+Writing is thinking with the brakes on. A few reasons I keep coming back to it:
+
+- It turns vague feelings into sentences I can argue with.
+- It leaves a trail I can follow later.
+- It's cheap. A text file and some time.
+
+> The scariest moment is always just before you start.
+
+## A bit of code
+
+Code blocks are highlighted on the server, so no JavaScript ships for them:
+
+```ts
+type Post = {
+  title: string
+  publishedAt: string
+  draft?: boolean
+}
+
+export function published(posts: Post[]) {
+  // Newest first, drafts hidden
+  return posts
+    .filter((post) => !post.draft)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+}
+```
+
+Inline code like `npm run dev` works too, and so do [links](https://nextjs.org).

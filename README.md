@@ -1,0 +1,46 @@
+# Vincent — personal site
+
+Next.js (App Router) + TypeScript + Tailwind, based on Vercel's Portfolio Starter Kit.
+
+```bash
+pnpm install
+pnpm dev     # http://localhost:3000 (drafts visible)
+pnpm build   # production build (drafts hidden)
+```
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Name, company name + URL, email, socials, site URL | `app/config.ts` |
+| Intro text | `app/page.tsx` |
+| Posts | `content/posts/*.mdx` |
+| Post covers | `public/images/posts/` |
+| Music tracks (placeholders) | `content/music.ts`, covers in `public/images/music/` |
+| Spotify TODO | `lib/music.ts` |
+| Share image design | `lib/og.tsx` |
+
+## Writing a post
+
+Create `content/posts/my-post.mdx` (the file name is the URL: `/blog/my-post`):
+
+```mdx
+---
+title: 'My post'
+summary: 'One or two sentences. Used as the description in share previews and RSS.'
+publishedAt: '2026-11-01'
+image: '/images/posts/my-post.jpg'   # optional, .png or .jpg in /public
+tags: [technical]                    # technical and/or personal
+draft: false
+---
+
+Write here.
+```
+
+Set `draft: true` to keep a post out of the home page, RSS, sitemap and the
+production build. It stays visible (with a "Draft" tag) in `pnpm dev`.
+
+## Environment
+
+Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SITE_URL` to your domain,
+locally and in Vercel. Canonical URLs, RSS, the sitemap and share images use it.

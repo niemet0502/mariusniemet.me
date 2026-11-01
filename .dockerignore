@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+.claude
+.vercel
+.env
+.env*.local
+*.tsbuildinfo
+npm-debug.log*
+.pnpm-debug.log*
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
