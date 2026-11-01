@@ -68,7 +68,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-page font-sans text-ink antialiased">
-        <div className="mx-auto flex min-h-dvh w-full max-w-[800px] flex-col gap-16 px-5 pt-24 pb-16">
+        <div className="mx-auto flex min-h-dvh w-full max-w-[700px] flex-col gap-16 px-5 pt-24 pb-16">
           <Header />
           <main className="flex flex-1 flex-col gap-16">{children}</main>
           <Footer />
