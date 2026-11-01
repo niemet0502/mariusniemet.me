@@ -8,7 +8,7 @@ export const SITE_HOST = new URL(SITE_URL).host
 
 export const site = {
   name: 'Marius Vincent',
-  title: 'Vincent',
+  title: 'Marius Vincent',
   description:
     "Hi. I'm Vincent. Going back to studying, writing down whatever I'm thinking about, and trying to build something of my own.",
 
