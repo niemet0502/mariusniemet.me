@@ -22,6 +22,22 @@ pnpm build   # production build (drafts hidden)
 
 ## Writing a post
 
+### In the studio
+
+Run `pnpm dev` and open <http://localhost:3000/studio> (or click "Edit in studio"
+on any post). It edits the same `.mdx` files and saves them as you type.
+
+- `/` opens headings, lists, code blocks, images and links to other posts.
+- Paste or drop an image: it's saved to `public/images/posts/<slug>/`.
+- `⌘S` saves now, `⌘P` toggles the live preview, `⌘.` toggles focus mode.
+- Publish sets `draft: false` and today's date. The post goes live when you
+  commit and deploy.
+
+The studio only exists in `pnpm dev`. Production builds return 404 for `/studio`.
+Its code lives in `app/studio/` and `lib/studio/`.
+
+### By hand
+
 Create `content/posts/my-post.mdx` (the file name is the URL: `/blog/my-post`):
 
 ```mdx

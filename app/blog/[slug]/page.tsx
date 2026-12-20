@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CustomMDX } from '@/app/components/mdx'
-import { formatDate, getBlogPost, getViewablePosts } from '@/app/blog/utils'
+import { SHOW_DRAFTS, formatDate, getBlogPost, getViewablePosts } from '@/app/blog/utils'
 import { SITE_URL, site } from '@/app/config'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -72,9 +72,17 @@ export default async function BlogPost({ params }: Props) {
         }}
       />
 
-      <Link href="/blog" className="text-[13px] text-muted hover:text-ink">
-        ← Back
-      </Link>
+      <div className="flex items-center justify-between text-[13px]">
+        <Link href="/blog" className="text-muted hover:text-ink">
+          ← Back
+        </Link>
+        {/* Only in `next dev`: the studio doesn't exist in production. */}
+        {SHOW_DRAFTS && (
+          <Link href={`/studio/${post.slug}`} target="_top" className="text-muted hover:text-ink">
+            Edit in studio
+          </Link>
+        )}
+      </div>
 
       <header className="mt-8 mb-10">
         <h1 className="text-[24px] leading-tight font-medium tracking-[-0.01em] text-balance">
