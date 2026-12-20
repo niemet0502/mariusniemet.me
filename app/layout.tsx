@@ -6,9 +6,10 @@ import { Footer } from './components/footer'
 import { themeScript } from './components/theme'
 import { SITE_URL, site } from './config'
 
+// Variable Inter (all weights + optical sizing), same as rsms.me's InterVariable.
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  axes: ['opsz'],
   variable: '--font-inter',
 })
 

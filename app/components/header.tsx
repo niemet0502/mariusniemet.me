@@ -7,8 +7,9 @@ import { ThemeToggle } from './theme-toggle'
 
 const nav = [
   { label: 'Writing', href: '/blog' },
+  { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  // { label: 'Contact', href: '/contact' },
 ]
 
 export function Header() {
@@ -20,7 +21,7 @@ export function Header() {
         {site.name}.
       </Link>
       <div className="flex items-center gap-4 sm:gap-6">
-        {/* <nav className="flex gap-4 sm:gap-6">
+        <nav className="flex gap-4 sm:gap-6">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`)
@@ -35,7 +36,7 @@ export function Header() {
               </Link>
             )
           })}
-        </nav> */}
+        </nav>
         <ThemeToggle />
       </div>
     </header>

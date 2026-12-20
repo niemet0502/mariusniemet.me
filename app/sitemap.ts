@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: posts[0]?.metadata.publishedAt },
     { url: `${SITE_URL}/blog`, lastModified: posts[0]?.metadata.publishedAt },
+    { url: `${SITE_URL}/projects` },
     { url: `${SITE_URL}/about` },
     { url: `${SITE_URL}/contact` },
     ...posts.map((post) => ({
