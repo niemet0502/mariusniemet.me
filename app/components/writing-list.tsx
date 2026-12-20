@@ -3,12 +3,15 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import type { PostTag } from '@/app/blog/utils'
+import { PostCover } from './post-cover'
 
 export type WritingEntry = {
   slug: string
   title: string
   summary: string
   publishedAt: string
+  /** Already formatted on the server, e.g. "Dec 5, 2026". */
+  date: string
   tags: PostTag[]
 }
 
@@ -17,7 +20,7 @@ const TAG_LABELS: Record<PostTag, string> = {
   technical: 'Technical',
 }
 
-/** Posts grouped by year, with a tag filter when posts carry more than one tag. */
+/** Posts newest first, each with its cover, plus a tag filter when posts carry more than one tag. */
 export function WritingList({ posts }: { posts: WritingEntry[] }) {
   const [tag, setTag] = useState<PostTag | null>(null)
 
@@ -26,14 +29,8 @@ export function WritingList({ posts }: { posts: WritingEntry[] }) {
   )
   const shown = tag ? posts.filter((post) => post.tags.includes(tag)) : posts
 
-  const years = new Map<string, WritingEntry[]>()
-  for (const post of shown) {
-    const year = post.publishedAt.slice(0, 4)
-    years.set(year, [...(years.get(year) ?? []), post])
-  }
-
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-6">
       {tags.length > 1 && (
         <div role="group" aria-label="Filter by topic" className="flex gap-2">
           <Filter active={tag === null} onClick={() => setTag(null)}>
@@ -47,38 +44,37 @@ export function WritingList({ posts }: { posts: WritingEntry[] }) {
         </div>
       )}
 
-      {[...years].map(([year, entries]) => (
-        <section key={year} aria-label={year}>
-          <h2 className="label mb-2">{year}</h2>
-          <ul className="divide-y divide-line">
-            {entries.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group flex items-baseline justify-between gap-6 py-4 hover:text-inherit"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[15px] text-ink transition-colors group-hover:text-muted">
-                      {post.title}
-                    </span>
-                    {post.summary && (
-                      <span className="mt-1 block text-[14px] leading-relaxed text-muted">
-                        {post.summary}
-                      </span>
-                    )}
+      <ul className="divide-y divide-line border-b border-line">
+        {shown.map((post) => (
+          <li key={post.slug}>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="group grid grid-cols-[minmax(0,1fr)_104px] items-center gap-5 py-6 hover:text-inherit sm:grid-cols-[minmax(0,1fr)_176px] sm:gap-8"
+            >
+              <span className="min-w-0">
+                <time dateTime={post.publishedAt} className="label block">
+                  {post.date}
+                </time>
+                <span className="mt-1.5 block text-[18px] leading-snug font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-muted sm:text-[19px]">
+                  {post.title}
+                </span>
+                {post.summary && (
+                  <span className="mt-1.5 line-clamp-2 block text-[14px] leading-relaxed text-muted">
+                    {post.summary}
                   </span>
-                  <time
-                    dateTime={post.publishedAt}
-                    className="shrink-0 text-[13px] text-muted tabular-nums"
-                  >
-                    {formatDay(post.publishedAt)}
-                  </time>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                )}
+              </span>
+              <span className="block overflow-hidden rounded-[3px] ring-1 ring-line">
+                <PostCover
+                  slug={post.slug}
+                  compact
+                  className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -106,13 +102,4 @@ function Filter({
       {children}
     </button>
   )
-}
-
-/** "Oct 31" (the year is the group heading). */
-function formatDay(date: string): string {
-  return new Date(`${date.slice(0, 10)}T00:00:00Z`).toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  })
 }

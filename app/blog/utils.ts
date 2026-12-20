@@ -97,6 +97,25 @@ export function formatMonth(date: string): string {
   })
 }
 
+/** "05 Oct, 26" */
+export function formatShortDate(date: string): string {
+  const d = parseDate(date)
+  const day = String(d.getUTCDate()).padStart(2, '0')
+  const month = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
+  const year = String(d.getUTCFullYear()).slice(-2)
+  return `${day} ${month}, ${year}`
+}
+
+/** "Dec 5, 2026" */
+export function formatMediumDate(date: string): string {
+  return parseDate(date).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
 /** "October 31, 2026" */
 export function formatDate(date: string): string {
   return parseDate(date).toLocaleString('en-US', {

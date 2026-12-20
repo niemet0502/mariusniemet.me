@@ -1,4 +1,4 @@
-import { getBlogPosts } from './utils'
+import { formatMediumDate, getBlogPosts } from './utils'
 import { PageHeader } from '@/app/components/page-header'
 import { WritingList } from '@/app/components/writing-list'
 import { pageMetadata } from '@/lib/metadata'
@@ -11,7 +11,7 @@ export default function WritingPage() {
   const posts = getBlogPosts()
 
   return (
-    <section className="flex flex-col gap-10">
+    <section className="flex flex-col gap-8">
       <PageHeader title="Writing">
         <p>{description}</p>
       </PageHeader>
@@ -23,6 +23,7 @@ export default function WritingPage() {
             title: metadata.title,
             summary: metadata.summary,
             publishedAt: metadata.publishedAt,
+            date: formatMediumDate(metadata.publishedAt),
             tags: metadata.tags,
           }))}
         />
