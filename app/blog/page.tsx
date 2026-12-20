@@ -1,13 +1,17 @@
+import { notFound } from 'next/navigation'
 import { formatMediumDate, getBlogPosts } from './utils'
+import { SHOW_WRITING_PAGE } from '@/app/config'
 import { PageHeader } from '@/app/components/page-header'
 import { WritingList } from '@/app/components/writing-list'
 import { pageMetadata } from '@/lib/metadata'
 
 const description = 'Notes on whatever I’m studying, building and thinking about.'
 
-export const metadata = pageMetadata('/blog', 'Writing', description)
+export const metadata = SHOW_WRITING_PAGE ? pageMetadata('/blog', 'Writing', description) : {}
 
 export default function WritingPage() {
+  if (!SHOW_WRITING_PAGE) notFound()
+
   const posts = getBlogPosts()
 
   return (

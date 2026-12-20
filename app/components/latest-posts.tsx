@@ -1,32 +1,43 @@
 import Link from 'next/link'
 import { formatShortDate, type Post } from '@/app/blog/utils'
+import { SHOW_WRITING_PAGE } from '@/app/config'
 
-/** The most recent posts on the home page: title, dotted leader, date. */
+/** The most recent posts on the home page: title on the left, date on the right. */
 export function LatestPosts({ posts, limit = 5 }: { posts: Post[]; limit?: number }) {
   if (posts.length === 0) return null
 
   return (
-    <section aria-labelledby="writing-heading">
-      <h2
-        id="writing-heading"
-        className="text-[12px] font-medium tracking-[0.2em] text-muted uppercase"
-      >
-        Writing
-      </h2>
-      <ul className="mt-5 flex flex-col gap-1">
+    <section aria-labelledby="writing-heading" className="border-t border-line pt-12">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="writing-heading" className="section-title">
+          Writing
+        </h2>
+        {/* Links to the full list, unless that page is hidden (app/config.ts). */}
+        {SHOW_WRITING_PAGE && (
+          <Link
+            href="/blog"
+            className="group inline-flex items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-ink"
+          >
+            View all
+            <span
+              aria-hidden
+              className="transition-transform duration-200 group-hover:translate-x-[3px]"
+            >
+              →
+            </span>
+          </Link>
+        )}
+      </div>
+      <ul className="mt-3">
         {posts.slice(0, limit).map((post) => (
-          <li key={post.slug}>
+          <li key={post.slug} className="border-b border-line">
             <Link
               href={`/blog/${post.slug}`}
-              className="group flex items-baseline gap-3 py-1.5 hover:text-inherit"
+              className="group flex items-baseline justify-between gap-6 py-4 hover:text-inherit"
             >
               <span className="min-w-0 truncate text-[15px] text-ink transition-colors group-hover:text-muted">
                 {post.metadata.title}
               </span>
-              <span
-                aria-hidden
-                className="min-w-6 flex-1 translate-y-[-4px] border-b border-dotted border-underline"
-              />
               <time
                 dateTime={post.metadata.publishedAt}
                 className="shrink-0 text-[14px] text-muted tabular-nums"
@@ -37,20 +48,6 @@ export function LatestPosts({ posts, limit = 5 }: { posts: Post[]; limit?: numbe
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex justify-center">
-        <Link
-          href="/blog"
-          className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-underline hover:text-ink"
-        >
-          View all
-          <span
-            aria-hidden
-            className="transition-transform duration-200 group-hover:translate-x-[3px]"
-          >
-            →
-          </span>
-        </Link>
-      </div>
     </section>
   )
 }

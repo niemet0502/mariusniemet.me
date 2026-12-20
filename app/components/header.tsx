@@ -1,14 +1,14 @@
 'use client'
 
-import { site } from '@/app/config'
+import { SHOW_ABOUT_PAGE, SHOW_PROJECTS_PAGE, SHOW_WRITING_PAGE, site } from '@/app/config'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from './theme-toggle'
 
 const nav = [
-  { label: 'Writing', href: '/blog' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'About', href: '/about' },
+  ...(SHOW_WRITING_PAGE ? [{ label: 'Writing', href: '/blog' }] : []),
+  ...(SHOW_PROJECTS_PAGE ? [{ label: 'Projects', href: '/projects' }] : []),
+  ...(SHOW_ABOUT_PAGE ? [{ label: 'About', href: '/about' }] : []),
   // { label: 'Contact', href: '/contact' },
 ]
 

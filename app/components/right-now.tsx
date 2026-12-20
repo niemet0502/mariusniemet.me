@@ -17,7 +17,7 @@ export function RightNow() {
     <section aria-labelledby="right-now-heading">
       <h2
         id="right-now-heading"
-        className="text-[20px] leading-tight font-normal tracking-[-0.01em] text-ink"
+        className="section-title"
       >
         Right now
       </h2>
@@ -35,7 +35,7 @@ export function RightNow() {
 function Row({ label, item }: { label: string; item: NowItem }) {
   const body = (
     <>
-      <span className="text-[15px] text-muted">{label}</span>
+      <span className="text-[13px] text-muted">{label}</span>
       <span className="flex min-w-0 items-center gap-3">
         <span className="relative size-10 shrink-0 overflow-hidden rounded-[3px] bg-line shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
           {item.cover && (
@@ -55,11 +55,11 @@ function Row({ label, item }: { label: string; item: NowItem }) {
           )}
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-[15px] leading-snug text-ink transition-colors group-hover:text-muted">
+          <span className="block truncate text-[13px] leading-snug text-ink transition-colors group-hover:text-muted">
             {item.title}
           </span>
           {item.subtitle && (
-            <span className="block truncate text-[13px] leading-snug text-muted">
+            <span className="block truncate text-[12px] leading-snug text-muted">
               {item.subtitle}
             </span>
           )}

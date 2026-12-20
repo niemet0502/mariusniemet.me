@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { formatMediumDate } from '@/app/blog/utils'
+import { SHOW_WRITING_PAGE } from '@/app/config'
 import { ThemeToggle } from '@/app/components/theme-toggle'
 import { listPosts } from '@/lib/studio/posts'
 import type { StudioPostSummary } from '@/lib/studio/types'
@@ -28,7 +29,7 @@ export default function StudioHome() {
           <span className="label">Local · content/posts</span>
         </div>
         <div className="flex items-center gap-5">
-          <Link href="/blog" className="text-muted hover:text-ink">
+          <Link href={SHOW_WRITING_PAGE ? '/blog' : '/'} className="text-muted hover:text-ink">
             View site ↗
           </Link>
           <ThemeToggle />

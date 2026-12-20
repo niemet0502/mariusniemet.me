@@ -1,12 +1,16 @@
+import { notFound } from 'next/navigation'
 import { PageHeader } from '@/app/components/page-header'
+import { SHOW_PROJECTS_PAGE } from '@/app/config'
 import { projects, type Project } from '@/content/projects'
 import { pageMetadata } from '@/lib/metadata'
 
 const description = 'Things I’ve built, and things I’m still building.'
 
-export const metadata = pageMetadata('/projects', 'Projects', description)
+export const metadata = SHOW_PROJECTS_PAGE ? pageMetadata('/projects', 'Projects', description) : {}
 
 export default function ProjectsPage() {
+  if (!SHOW_PROJECTS_PAGE) notFound()
+
   return (
     <section className="flex flex-col gap-10">
       <PageHeader title="Projects">

@@ -2,8 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CustomMDX } from '@/app/components/mdx'
-import { SHOW_DRAFTS, formatDate, getBlogPost, getViewablePosts } from '@/app/blog/utils'
-import { SITE_URL, site } from '@/app/config'
+import { PostCover } from '@/app/components/post-cover'
+import {
+  SHOW_DRAFTS,
+  formatDate,
+  getBlogPost,
+  getBlogPosts,
+  getViewablePosts,
+} from '@/app/blog/utils'
+import { SHOW_WRITING_PAGE, SITE_URL, site } from '@/app/config'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -52,6 +59,12 @@ export default async function BlogPost({ params }: Props) {
 
   const { title, summary, publishedAt, tags, draft } = post.metadata
 
+  // Same numbering as the covers on the Writing page (oldest published is 1).
+  // Drafts aren't numbered yet.
+  const published = getBlogPosts()
+  const index = published.findIndex((p) => p.slug === post.slug)
+  const number = index === -1 ? undefined : published.length - index
+
   return (
     <article>
       <script
@@ -73,7 +86,7 @@ export default async function BlogPost({ params }: Props) {
       />
 
       <div className="flex items-center justify-between text-[13px]">
-        <Link href="/blog" className="text-muted hover:text-ink">
+        <Link href={SHOW_WRITING_PAGE ? '/blog' : '/'} className="text-muted hover:text-ink">
           ← Back
         </Link>
         {/* Only in `next dev`: the studio doesn't exist in production. */}
@@ -84,7 +97,11 @@ export default async function BlogPost({ params }: Props) {
         )}
       </div>
 
-      <header className="mt-8 mb-10">
+      <div className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-md ring-1 ring-line">
+        <PostCover slug={post.slug} number={number} />
+      </div>
+
+      <header className="mt-10 mb-10">
         <h1 className="text-[24px] leading-tight font-medium tracking-[-0.01em] text-balance">
           {title}
         </h1>

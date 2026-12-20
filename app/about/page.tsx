@@ -1,16 +1,18 @@
+import { notFound } from 'next/navigation'
 import { CopyEmail } from '@/app/components/copy-email'
 import { PageHeader } from '@/app/components/page-header'
-import { site } from '@/app/config'
+import { SHOW_ABOUT_PAGE, site } from '@/app/config'
 import { about } from '@/content/about'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata(
-  '/about',
-  'About',
-  'Not everyone who wanders is lost, but I might be.'
-)
+// Hidden pages get the "not found" title instead of "About".
+export const metadata = SHOW_ABOUT_PAGE
+  ? pageMetadata('/about', 'About', 'Not everyone who wanders is lost, but I might be.')
+  : {}
 
 export default function AboutPage() {
+  if (!SHOW_ABOUT_PAGE) notFound()
+
   return (
     <div className="flex flex-col gap-14">
       <section>

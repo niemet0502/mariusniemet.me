@@ -71,6 +71,16 @@
   color: var(--color-label);
 }
 
+/* Home page section titles: "Right now", "Writing", "What I've been listening to". */
+@utility section-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-muted);
+}
+
 /*
  * Home page title, after thinkingmachines.ai: a warm grey gradient that slowly
  * rotates through the letters, and the whole title gently floating. Their

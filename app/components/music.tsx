@@ -1,18 +1,19 @@
 import Image from 'next/image'
 import { getRecentTracks, timeAgo, TRACK_COUNT, type Track } from '@/lib/music'
 
-export async function Music() {
+/** `separated` draws a line above the section, for when nothing above it ends with one. */
+export async function Music({ separated = false }: { separated?: boolean }) {
   const tracks = await getRecentTracks()
   if (tracks.length === 0) return null
 
   return (
     <section
       aria-labelledby="music-heading"
-      className="border-t border-line pt-12"
+      className={separated ? 'border-t border-line pt-12' : undefined}
     >
       <h2
         id="music-heading"
-        className="text-[20px] leading-tight font-normal tracking-[-0.01em] text-ink"
+        className="section-title"
       >
         What I've been listening to
       </h2>

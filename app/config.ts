@@ -6,6 +6,13 @@ export const SITE_URL = (
 
 export const SITE_HOST = new URL(SITE_URL).host
 
+// Pages that can be hidden while they're not ready. A hidden page is out of the
+// menu and the sitemap, and its address shows "not found". Set to true to show it.
+// Hiding Writing hides the /blog list only: articles stay readable from the home page.
+export const SHOW_WRITING_PAGE = false // /blog
+export const SHOW_PROJECTS_PAGE = false // /projects, text in content/projects.ts
+export const SHOW_ABOUT_PAGE = false // /about, text in content/about.ts
+
 export const site = {
   name: 'Marius Vincent',
   title: 'Marius Vincent',
