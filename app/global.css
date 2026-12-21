@@ -71,6 +71,68 @@
   color: var(--color-label);
 }
 
+/* Home page section titles: "Right now", "Writing", "What I've been listening to". */
+@utility section-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-muted);
+}
+
+/*
+ * Home page title, after thinkingmachines.ai: a warm grey gradient that slowly
+ * rotates through the letters, and the whole title gently floating. Their
+ * gradient (#565151 → #d2caca, screened over #282828 text) works out to the
+ * colours below; dark mode gets a lighter range.
+ */
+@property --title-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 90deg;
+}
+
+.title-shine {
+  --title-from: #716c6c;
+  --title-to: #d8d1d1;
+  background-image: linear-gradient(var(--title-angle), var(--title-from), var(--title-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation:
+    title-gradient 8s linear infinite,
+    title-float 7s ease-in-out infinite;
+}
+
+:root.dark .title-shine {
+  --title-from: #6e6969;
+  --title-to: #ebe5e5;
+}
+
+@keyframes title-gradient {
+  to {
+    --title-angle: 450deg;
+  }
+}
+
+@keyframes title-float {
+  0%,
+  100% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-shine {
+    animation: none;
+  }
+}
+
 /* In the base layer so Tailwind utilities (text-ink, underline, …) can override it. */
 @layer base {
   html {

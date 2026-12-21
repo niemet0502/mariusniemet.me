@@ -1,6 +1,9 @@
 import Image from 'next/image'
 import { getBlogPosts } from './blog/utils'
 import { site } from './config'
+import { Music } from './components/music'
+import { RightNow } from './components/right-now'
+import { LatestPosts } from './components/latest-posts'
 
 export default function Home() {
   const posts = getBlogPosts()
@@ -19,7 +22,7 @@ export default function Home() {
             className="size-full origin-[50%_40%] scale-125 object-cover"
           />
         </div>
-        <h1 className="mt-8 text-[clamp(28px,8vw,36px)] leading-[1.12] font-bold tracking-[-0.025em] text-ink">
+        <h1 className="title-shine mt-8 text-[clamp(24px,6.5vw,28px)] leading-[1.15] font-bold tracking-[-0.025em]">
           Hi, I’m {site.name}. I build things, mostly software, and slowly,
           myself.
         </h1>
@@ -49,14 +52,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* {posts.length > 0 && (
-        <section>
-          <h2 className="mb-2 text-[13px] font-medium text-muted">Writing</h2>
-          <PostList posts={posts} />
-        </section>
-      )} */}
+      <RightNow />
 
-      {/* <Music /> */}
+      <LatestPosts posts={posts} limit={5} />
+
+      {/* The Writing list ends with a line; without it, the music section draws its own. */}
+      <Music separated={posts.length === 0} />
     </>
   )
 }

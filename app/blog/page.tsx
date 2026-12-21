@@ -1,22 +1,36 @@
-import { getBlogPosts } from './utils'
-import { PostList } from '@/app/components/posts'
+import { notFound } from 'next/navigation'
+import { formatMediumDate, getBlogPosts } from './utils'
+import { SHOW_WRITING_PAGE } from '@/app/config'
 import { PageHeader } from '@/app/components/page-header'
+import { WritingList } from '@/app/components/writing-list'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata(
-  '/blog',
-  'Writing',
-  'Notes on whatever I’m studying, building and thinking about.'
-)
+const description = 'Notes on whatever I’m studying, building and thinking about.'
+
+export const metadata = SHOW_WRITING_PAGE ? pageMetadata('/blog', 'Writing', description) : {}
 
 export default function WritingPage() {
+  if (!SHOW_WRITING_PAGE) notFound()
+
   const posts = getBlogPosts()
 
   return (
-    <section className="flex flex-col gap-10">
-      <PageHeader title="Writing" />
+    <section className="flex flex-col gap-8">
+      <PageHeader title="Writing">
+        <p>{description}</p>
+      </PageHeader>
       {posts.length > 0 ? (
-        <PostList posts={posts} />
+        <WritingList
+          // Only what the list needs, not the post bodies.
+          posts={posts.map(({ slug, metadata }) => ({
+            slug,
+            title: metadata.title,
+            summary: metadata.summary,
+            publishedAt: metadata.publishedAt,
+            date: formatMediumDate(metadata.publishedAt),
+            tags: metadata.tags,
+          }))}
+        />
       ) : (
         <p className="text-[15px] text-muted">Nothing published yet.</p>
       )}

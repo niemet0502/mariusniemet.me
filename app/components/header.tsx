@@ -1,14 +1,15 @@
 'use client'
 
-import { site } from '@/app/config'
+import { SHOW_ABOUT_PAGE, SHOW_PROJECTS_PAGE, SHOW_WRITING_PAGE, site } from '@/app/config'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from './theme-toggle'
 
 const nav = [
-  { label: 'Writing', href: '/blog' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  ...(SHOW_WRITING_PAGE ? [{ label: 'Writing', href: '/blog' }] : []),
+  ...(SHOW_PROJECTS_PAGE ? [{ label: 'Projects', href: '/projects' }] : []),
+  ...(SHOW_ABOUT_PAGE ? [{ label: 'About', href: '/about' }] : []),
+  // { label: 'Contact', href: '/contact' },
 ]
 
 export function Header() {
@@ -20,7 +21,7 @@ export function Header() {
         {site.name}.
       </Link>
       <div className="flex items-center gap-4 sm:gap-6">
-        {/* <nav className="flex gap-4 sm:gap-6">
+        <nav className="flex gap-4 sm:gap-6">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`)
@@ -35,7 +36,7 @@ export function Header() {
               </Link>
             )
           })}
-        </nav> */}
+        </nav>
         <ThemeToggle />
       </div>
     </header>

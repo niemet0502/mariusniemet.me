@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { CustomMDX } from '@/app/components/mdx'
-import { formatDate, getBlogPost, getViewablePosts } from '@/app/blog/utils'
-import { SITE_URL, site } from '@/app/config'
+import { Article } from '@/app/components/article'
+import { getBlogPost, getViewablePosts } from '@/app/blog/utils'
+import { SHOW_WRITING_PAGE, SITE_URL, site } from '@/app/config'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -50,7 +49,7 @@ export default async function BlogPost({ params }: Props) {
   const post = getBlogPost(slug)
   if (!post) notFound()
 
-  const { title, summary, publishedAt, tags, draft } = post.metadata
+  const { title, summary, publishedAt } = post.metadata
 
   return (
     <article>
@@ -72,26 +71,10 @@ export default async function BlogPost({ params }: Props) {
         }}
       />
 
-      <Link href="/blog" className="text-[13px] text-muted hover:text-ink">
-        ← Back
-      </Link>
-
-      <header className="mt-8 mb-10">
-        <h1 className="text-[24px] leading-tight font-medium tracking-[-0.01em] text-balance">
-          {title}
-        </h1>
-        <p className="label mt-3 flex flex-wrap gap-x-2">
-          <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
-          {tags.map((tag) => (
-            <span key={tag}>· {tag}</span>
-          ))}
-          {draft && <span>· Draft</span>}
-        </p>
-      </header>
-
-      <div className="prose">
-        <CustomMDX source={post.content} />
-      </div>
+      <Article
+        post={post}
+        back={{ href: SHOW_WRITING_PAGE ? '/blog' : '/', label: 'Back' }}
+      />
     </article>
   )
 }

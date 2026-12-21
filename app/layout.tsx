@@ -3,12 +3,14 @@ import type { Metadata } from 'next'
 import { Geist_Mono, Inter } from 'next/font/google'
 import { Header } from './components/header'
 import { Footer } from './components/footer'
+import { SiteShell } from './components/site-shell'
 import { themeScript } from './components/theme'
 import { SITE_URL, site } from './config'
 
+// Variable Inter (all weights + optical sizing), same as rsms.me's InterVariable.
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  axes: ['opsz'],
   variable: '--font-inter',
 })
 
@@ -68,11 +70,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-page font-sans text-ink antialiased">
-        <div className="mx-auto flex min-h-dvh w-full max-w-[700px] flex-col gap-16 px-5 pt-24 pb-16">
-          <Header />
-          <main className="flex flex-1 flex-col gap-16">{children}</main>
-          <Footer />
-        </div>
+        <SiteShell header={<Header />} footer={<Footer />}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   )
