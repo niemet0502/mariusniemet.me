@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PostCover } from '@/app/components/post-cover'
 import { ThemeToggle } from '@/app/components/theme-toggle'
+import { SITE_URL } from '@/app/config'
 import {
   IMAGE_ALT_PLACEHOLDER,
   SUMMARY_LIMIT,
@@ -14,7 +15,13 @@ import {
   type Check,
 } from '@/lib/studio/checks'
 import { STUDIO_TAGS, type StudioMeta, type StudioPost } from '@/lib/studio/types'
-import { reloadPostAction, renamePostAction, savePostAction, setPublishedAction } from '../actions'
+import {
+  reloadPostAction,
+  renamePostAction,
+  savePostAction,
+  setPublishedAction,
+  setShareAction,
+} from '../actions'
 import { MarkdownEditor, type EditorHandle } from './markdown-editor'
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error' | 'conflict'
@@ -165,6 +172,49 @@ export function Editor({
       }
       setDialog(null)
     })
+
+  // ---------- Share link ----------
+
+  const [copied, setCopied] = useState(false)
+  const shareUrl = meta.shareId ? `${SITE_URL}/s/${meta.shareId}` : ''
+
+  const changeShare = (shared: boolean) =>
+    enqueue(async () => {
+      const { meta, body } = latest.current
+      setStatus('saving')
+      try {
+        const result = await setShareAction(slug, meta, body, mtime.current, shared)
+        if (!result.ok) {
+          setStatus(result.reason === 'conflict' ? 'conflict' : 'error')
+          return
+        }
+        mtime.current = result.mtime
+        setMeta(result.meta)
+        setStatus('saved')
+        setCopied(false)
+        setNotice(shared ? 'Share link created. Commit and deploy for it to work online.' : 'Sharing turned off.')
+      } catch {
+        setStatus('error')
+      }
+    })
+
+  const shareInput = useRef<HTMLInputElement>(null)
+
+  const copyShareUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+    } catch {
+      // Clipboard access can be refused (embedded browsers, permissions):
+      // fall back to selecting the field and the older copy command.
+      shareInput.current?.select()
+      if (!document.execCommand('copy')) {
+        setNotice('Couldn’t copy: the link is selected, press ⌘C.')
+        return
+      }
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
   // ---------- URL (slug) ----------
 
@@ -466,6 +516,65 @@ export function Editor({
               </div>
               {!meta.draft && (
                 <p className="mt-1.5 text-[12px] text-label">Published posts keep their URL so links don&apos;t break.</p>
+              )}
+            </Field>
+
+            <Field label="Share link" hint={meta.shareId ? 'on' : undefined}>
+              {meta.shareId ? (
+                <div className="space-y-2">
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      ref={shareInput}
+                      readOnly
+                      value={shareUrl}
+                      aria-label="Share link"
+                      onFocus={(event) => event.target.select()}
+                      className="min-w-0 flex-1 rounded-md border border-line bg-transparent px-2.5 py-1.5 font-mono text-[12px] text-muted outline-none"
+                    />
+                    <button
+                      onClick={copyShareUrl}
+                      className="shrink-0 rounded-md border border-line px-2.5 py-1.5 text-muted hover:text-ink"
+                    >
+                      {copied ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
+                  <p className="text-[12px] leading-relaxed text-label">
+                    {meta.draft
+                      ? 'Anyone with this link can read the draft. It isn’t listed anywhere or indexed. Works online once you commit and deploy.'
+                      : 'Published: this link now leads to the article.'}
+                  </p>
+                  <div className="flex gap-3 text-[12px]">
+                    <a href={`/s/${meta.shareId}`} target="_blank" rel="noreferrer" className="text-muted hover:text-ink">
+                      Open ↗
+                    </a>
+                    <button
+                      onClick={() =>
+                        confirm('Make a new link? The current one will stop working.') && changeShare(true)
+                      }
+                      className="text-muted hover:text-ink"
+                    >
+                      New link
+                    </button>
+                    <button
+                      onClick={() => confirm('Stop sharing? The link will stop working.') && changeShare(false)}
+                      className="text-muted hover:text-ink"
+                    >
+                      Stop sharing
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <p className="text-[12px] leading-relaxed text-label">
+                    A secret link for people you choose, like Medium&apos;s draft links. Not listed or indexed.
+                  </p>
+                  <button
+                    onClick={() => changeShare(true)}
+                    className="rounded-md border border-line px-2.5 py-1.5 text-muted hover:text-ink"
+                  >
+                    Create share link
+                  </button>
+                </div>
               )}
             </Field>
 

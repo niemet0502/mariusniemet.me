@@ -13,6 +13,8 @@ export type StudioMeta = {
   image: string
   tags: StudioTag[]
   draft: boolean
+  /** Secret share link id (/s/<shareId>); empty string when not shared. */
+  shareId: string
 }
 
 export type StudioPost = {
@@ -28,6 +30,7 @@ export type StudioPostSummary = {
   title: string
   publishedAt: string
   draft: boolean
+  shared: boolean
   words: number
   updatedAt: number
 }

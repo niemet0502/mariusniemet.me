@@ -11,6 +11,8 @@ export type PostMetadata = {
   image?: string
   tags: PostTag[]
   draft: boolean
+  /** Secret id for a share link at /s/<shareId>. See getSharedPost(). */
+  shareId?: string
 }
 
 export type Post = {
@@ -23,6 +25,8 @@ const POSTS_DIR = path.join(process.cwd(), 'content', 'posts')
 
 // Drafts are visible in `next dev` and hidden from production builds.
 export const SHOW_DRAFTS = process.env.NODE_ENV !== 'production'
+
+const SHARE_ID = /^[a-z0-9]{10,32}$/
 
 function toDateString(value: unknown): string {
   // YAML parses unquoted dates (2026-10-31) into Date objects.
@@ -45,6 +49,13 @@ function readPost(file: string): Post {
     }
   }
 
+  const shareId = data.shareId ? String(data.shareId) : undefined
+  if (shareId && !SHARE_ID.test(shareId)) {
+    throw new Error(
+      `content/posts/${file}: "shareId" must be 10 to 32 lowercase letters or digits (got "${shareId}")`
+    )
+  }
+
   return {
     slug,
     content,
@@ -55,6 +66,7 @@ function readPost(file: string): Post {
       image: data.image ? String(data.image) : undefined,
       tags: tags as PostTag[],
       draft: data.draft === true,
+      shareId,
     },
   }
 }
@@ -77,6 +89,28 @@ export function getBlogPosts(): Post[] {
 /** Posts that get a page: published ones, plus drafts in `next dev` (reachable by URL only). */
 export function getViewablePosts(): Post[] {
   return readAllPosts().filter((post) => SHOW_DRAFTS || !post.metadata.draft)
+}
+
+/**
+ * Posts with a secret share link (`shareId` in their frontmatter), drafts
+ * included. They're served at /s/<shareId>, which isn't listed anywhere and
+ * tells search engines not to index it. Remove the shareId to turn a link off.
+ */
+export function getSharedPosts(): Post[] {
+  const posts = readAllPosts().filter((post) => post.metadata.shareId)
+  const seen = new Map<string, string>()
+  for (const post of posts) {
+    const id = post.metadata.shareId!
+    if (seen.has(id)) {
+      throw new Error(`content/posts: ${seen.get(id)} and ${post.slug} have the same shareId`)
+    }
+    seen.set(id, post.slug)
+  }
+  return posts
+}
+
+export function getSharedPost(shareId: string): Post | undefined {
+  return getSharedPosts().find((post) => post.metadata.shareId === shareId)
 }
 
 export function getBlogPost(slug: string): Post | undefined {

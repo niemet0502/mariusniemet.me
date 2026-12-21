@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -17,11 +18,20 @@ const POSTS_DIR = path.join(process.cwd(), 'content', 'posts')
 const IMAGES_DIR = path.join(process.cwd(), 'public', 'images', 'posts')
 
 // Frontmatter keys the studio manages, in the order they're written.
-const KNOWN_KEYS = ['title', 'summary', 'publishedAt', 'image', 'tags', 'draft'] as const
+const KNOWN_KEYS = ['title', 'summary', 'publishedAt', 'image', 'tags', 'draft', 'shareId'] as const
 
 function postPath(slug: string) {
   if (!isValidSlug(slug)) throw new Error(`Invalid slug "${slug}"`)
   return path.join(POSTS_DIR, `${slug}.mdx`)
+}
+
+/**
+ * A new secret share id: 12 random letters and digits (about 60 bits), so the
+ * link can't be guessed. Ambiguous characters (0, o, 1, l, i) are left out.
+ */
+export function newShareId() {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789'
+  return Array.from(randomBytes(12), (byte) => alphabet[byte % alphabet.length]).join('')
 }
 
 export function today() {
@@ -48,6 +58,7 @@ function parse(raw: string): { meta: StudioMeta; extra: Record<string, unknown>;
       image: data.image ? String(data.image) : '',
       tags: tags.filter((tag) => tag === 'technical' || tag === 'personal') as StudioMeta['tags'],
       draft: data.draft === true,
+      shareId: data.shareId ? String(data.shareId) : '',
     },
     extra,
     body: content.replace(/^\s*\n/, ''),
@@ -66,6 +77,7 @@ function serialize(meta: StudioMeta, extra: Record<string, unknown>, body: strin
   if (meta.image.trim()) lines.push(`image: ${quote(meta.image.trim())}`)
   lines.push(`tags: [${meta.tags.join(', ')}]`)
   lines.push(`draft: ${meta.draft}`)
+  if (meta.shareId) lines.push(`shareId: ${quote(meta.shareId)}`)
   // Keys the studio doesn't know about are kept. JSON is valid YAML.
   for (const [key, value] of Object.entries(extra)) {
     lines.push(`${key}: ${JSON.stringify(value instanceof Date ? toDateString(value) : value)}`)
@@ -91,6 +103,7 @@ export function listPosts(): StudioPostSummary[] {
         title: meta.title,
         publishedAt: meta.publishedAt,
         draft: meta.draft,
+        shared: Boolean(meta.shareId),
         words: countWords(body),
         updatedAt: mtimeOf(full),
       }
@@ -165,6 +178,7 @@ export function createPost(title: string) {
     image: '',
     tags: [],
     draft: true,
+    shareId: '',
   }
   fs.writeFileSync(postPath(slug), serialize(meta, {}, ''))
   return slug

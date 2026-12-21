@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import {
   assertStudioEnabled,
   createPost,
+  newShareId,
   readPost,
   renamePost,
   today,
@@ -41,6 +42,18 @@ export async function setPublishedAction(
     ? { ...meta, draft: false, publishedAt: meta.draft ? today() : meta.publishedAt }
     : { ...meta, draft: true }
   return writePost(slug, next, body, expectedMtime)
+}
+
+/** Creates a new secret share link (replacing any old one), or turns sharing off. */
+export async function setShareAction(
+  slug: string,
+  meta: StudioMeta,
+  body: string,
+  expectedMtime: number | null,
+  shared: boolean
+): Promise<SaveResult> {
+  assertStudioEnabled()
+  return writePost(slug, { ...meta, shareId: shared ? newShareId() : '' }, body, expectedMtime)
 }
 
 export async function renamePostAction(from: string, to: string) {

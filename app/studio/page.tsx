@@ -74,6 +74,7 @@ function Section({
                   <span className="block truncate text-[15px] text-ink">{post.title}</span>
                   <span className="mt-0.5 block truncate font-mono text-[11px] text-label">
                     {post.slug}.mdx
+                    {post.draft && post.shared && ' · shared by link'}
                   </span>
                 </span>
                 <span className="shrink-0 text-right text-[12px] text-muted">

@@ -56,6 +56,22 @@ Write here.
 Set `draft: true` to keep a post out of the home page, RSS, sitemap and the
 production build. It stays visible (with a "Draft" tag) in `pnpm dev`.
 
+### Sharing a draft privately
+
+Like Medium's draft links: in the studio, open the post and click **Create share
+link** in the sidebar. That adds a random `shareId` to the post's frontmatter;
+commit and deploy, and the draft is readable at `/s/<shareId>`.
+
+- Nothing links to it: it's not on the home page, the Writing page, the sitemap
+  or RSS, and search engines are told not to index it.
+- Anyone with the link can read and forward it. **New link** replaces it,
+  **Stop sharing** removes it (both after you deploy).
+- Once the post is published, the link forwards to `/blog/<slug>`.
+- The repository is public, so the draft and its `shareId` can be read on GitHub.
+
+By hand: add `shareId: '<10 to 32 lowercase letters or digits>'` to the
+frontmatter, for example from `openssl rand -hex 8`.
+
 ## Environment
 
 Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SITE_URL` to your domain,

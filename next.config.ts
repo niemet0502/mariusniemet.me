@@ -18,6 +18,20 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'image.tmdb.org' },
     ],
   },
+  // Secret share links (app/s/[id]): never indexed or archived, and their address
+  // isn't sent to sites the reader clicks through to. Not blocked in robots.ts on
+  // purpose: crawlers have to fetch a page to see that it mustn't be indexed.
+  async headers() {
+    return [
+      {
+        source: '/s/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
+    ]
+  },
 }
 
 export default nextConfig
