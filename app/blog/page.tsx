@@ -29,6 +29,7 @@ export default function WritingPage() {
             publishedAt: metadata.publishedAt,
             date: formatMediumDate(metadata.publishedAt),
             tags: metadata.tags,
+            image: metadata.image,
           }))}
         />
       ) : (

@@ -16,10 +16,10 @@ export function Header() {
   return (
     <header className="flex items-center justify-between gap-2 text-[14px] sm:gap-6 sm:text-[15px]">
       <Link href="/" className="font-bold tracking-[-0.01em] whitespace-nowrap">
-        {site.shortName}.
+        {site.name}.
       </Link>
       <div className="flex items-center gap-2 sm:gap-6">
-        <nav className="flex gap-1 sm:gap-6">
+        <nav className="flex gap-3 sm:gap-6">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`)

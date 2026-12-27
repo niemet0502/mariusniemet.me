@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PostCover } from '@/app/components/post-cover'
 import { ThemeToggle } from '@/app/components/theme-toggle'
 import { SITE_URL } from '@/app/config'
 import {
@@ -578,11 +577,13 @@ export function Editor({
               )}
             </Field>
 
-            <Field label="Cover" hint="from the URL">
-              <PostCover slug={slug} className="rounded-md" />
-            </Field>
-
-            <Field label="Share image" hint="optional">
+            <Field label="Cover image" hint="optional · post and share previews">
+              {meta.image.trim() && (
+                <div className="mb-2 aspect-[600/315] overflow-hidden rounded-md border border-line">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={meta.image} alt="" className="size-full object-cover" />
+                </div>
+              )}
               <input
                 value={meta.image}
                 placeholder="/images/posts/…"

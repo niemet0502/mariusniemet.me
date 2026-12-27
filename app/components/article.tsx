@@ -1,11 +1,10 @@
 import Link from 'next/link'
 import { CustomMDX } from '@/app/components/mdx'
-import { PostCover } from '@/app/components/post-cover'
-import { SHOW_DRAFTS, formatDate, getBlogPosts, type Post } from '@/app/blog/utils'
+import { SHOW_DRAFTS, formatDate, type Post } from '@/app/blog/utils'
 
 /**
- * The body of an article page: back link, cover, title, date and text. Used by
- * /blog/[slug] and by the secret share links at /s/[id].
+ * The body of an article page: back link, optional cover, title, date and text.
+ * Used by /blog/[slug] and by the secret share links at /s/[id].
  */
 export function Article({
   post,
@@ -14,13 +13,7 @@ export function Article({
   post: Post
   back: { href: string; label: string }
 }) {
-  const { title, publishedAt, tags, draft } = post.metadata
-
-  // Same numbering as the covers on the Writings page (oldest published is 1).
-  // Drafts aren't numbered yet.
-  const published = getBlogPosts()
-  const index = published.findIndex((p) => p.slug === post.slug)
-  const number = index === -1 ? undefined : published.length - index
+  const { title, publishedAt, tags, draft, image } = post.metadata
 
   return (
     <>
@@ -36,21 +29,25 @@ export function Article({
         )}
       </div>
 
-      <div className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-md ring-1 ring-line">
-        <PostCover slug={post.slug} number={number} />
-      </div>
+      {image && (
+        <div className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-md ring-1 ring-line">
+          {/* Plain img so local and remote cover images work without extra config. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" className="block h-auto w-full" />
+        </div>
+      )}
 
       <header className="mt-10 mb-10">
-        <h1 className="text-[24px] leading-tight font-medium tracking-[-0.01em] text-balance">
-          {title}
-        </h1>
-        <p className="label mt-3 flex flex-wrap gap-x-2">
+        <p className="label flex flex-wrap gap-x-2">
           <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
           {tags.map((tag) => (
             <span key={tag}>· {tag}</span>
           ))}
           {draft && <span>· Draft</span>}
         </p>
+        <h1 className="mt-4 text-[clamp(30px,5.5vw,38px)] leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
+          {title}
+        </h1>
       </header>
 
       <div className="prose">

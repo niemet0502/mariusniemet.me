@@ -186,12 +186,13 @@
 }
 
 .prose h2 {
-  font-size: 19px;
+  font-size: 25px;
+  line-height: 1.25;
 }
 
 .prose h3,
 .prose h4 {
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .prose h2 + *,
