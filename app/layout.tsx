@@ -1,6 +1,6 @@
 import './global.css'
 import type { Metadata } from 'next'
-import { Geist_Mono, Inter } from 'next/font/google'
+import { Geist_Mono, Inter, Newsreader } from 'next/font/google'
 import { Header } from './components/header'
 import { Footer } from './components/footer'
 import { SiteShell } from './components/site-shell'
@@ -18,6 +18,14 @@ const mono = Geist_Mono({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-mono-face',
+})
+
+const serif = Newsreader({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -63,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${mono.variable}`}
+      className={`${inter.variable} ${mono.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
       <head>

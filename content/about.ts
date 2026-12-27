@@ -1,32 +1,40 @@
-// Text for the About page (app/about/page.tsx). Edit freely: a section with an
-// empty list is hidden.
+// Data for the About page (app/about/page.tsx). The intro paragraphs live in
+// content/about.mdx so they are easy to write and edit as prose.
 
-export type Role = {
-  role: string
-  company: string
-  url?: string
-  /** Years, e.g. '2022'. Leave `end` out for "Now". */
-  start: string
-  end?: string
+export type AboutCollection = {
+  title: string
+  /** Local page the row links to. While it doesn't exist, the row shows SOON. */
+  href: string
+  description: string
+  /** Decorative preview shown at the right of the row. */
+  preview: 'records' | 'library'
+  /** Shown before the item count when the page exists, e.g. "12 RECORDS". */
+  count?: number
+  unit?: string
 }
 
-export const about = {
-  /** One string per paragraph. */
-  intro: [
-    "Not everyone who wanders is lost, but I might be. I don't know exactly where I'm going right now, and I'm learning to be okay with that.",
-    "While I figure it out, I'm going back to studying and writing down whatever I'm thinking about. I build things, mostly software, and slowly, myself.",
-  ],
+export const collections: AboutCollection[] = [
+  {
+    title: 'Records',
+    href: '/records',
+    description: 'My vinyl collection, and the stories behind the ones I keep playing.',
+    preview: 'records',
+    unit: 'records',
+  },
+  {
+    title: 'Library',
+    href: '/library',
+    description:
+      "The books on my shelf: what I've read, what changed me, and what's next.",
+    preview: 'library',
+    unit: 'books',
+  },
+]
 
-  /** What you're up to these days. */
-  now: [
-    'Going back to studying.',
-    "Writing down whatever I'm thinking about.",
-    'Trying to build something of my own.',
-    'Always listening to music.',
-  ],
-
-  /** Work history, newest first. Example:
-   *  { role: 'Software Engineer', company: 'Acme', url: 'https://acme.com', start: '2022' },
-   */
-  experience: [] as Role[],
+// TODO: Read these from the commonplace data once it exists.
+// For now: the placeholder count and one passage to feature on the About page.
+export const commonplace = {
+  count: 7,
+  featured:
+    'The world is full of magic things, patiently waiting for our senses to grow sharper.',
 }

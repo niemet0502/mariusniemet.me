@@ -5,23 +5,21 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from './theme-toggle'
 
-const nav = [
-  ...(SHOW_WRITING_PAGE ? [{ label: 'Writing', href: '/blog' }] : []),
-  ...(SHOW_PROJECTS_PAGE ? [{ label: 'Projects', href: '/projects' }] : []),
-  ...(SHOW_ABOUT_PAGE ? [{ label: 'About', href: '/about' }] : []),
-  // { label: 'Contact', href: '/contact' },
-]
-
 export function Header() {
   const pathname = usePathname()
+  const nav = [
+    ...(SHOW_PROJECTS_PAGE ? [{ label: 'Engineering', href: '/projects' }] : []),
+    ...(SHOW_WRITING_PAGE ? [{ label: 'Writing', href: '/blog' }] : []),
+    ...(SHOW_ABOUT_PAGE ? [{ label: 'About', href: '/about' }] : []),
+  ]
 
   return (
-    <header className="flex items-center justify-between gap-4 text-[14px] sm:gap-6 sm:text-[15px]">
+    <header className="flex items-center justify-between gap-2 text-[14px] sm:gap-6 sm:text-[15px]">
       <Link href="/" className="font-bold tracking-[-0.01em] whitespace-nowrap">
-        {site.name}.
+        {site.shortName}.
       </Link>
-      <div className="flex items-center gap-4 sm:gap-6">
-        <nav className="flex gap-4 sm:gap-6">
+      <div className="flex items-center gap-3 sm:gap-6">
+        <nav className="flex gap-3 sm:gap-6">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`)

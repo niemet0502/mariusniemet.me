@@ -15,8 +15,10 @@ export function SiteShell({
   const pathname = usePathname()
   if (pathname === '/studio' || pathname.startsWith('/studio/')) return <>{children}</>
 
+  const width = pathname === '/about' ? 'max-w-[560px]' : 'max-w-[700px]'
+
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[700px] flex-col gap-16 px-5 pt-24 pb-16">
+    <div className={`mx-auto flex min-h-dvh w-full ${width} flex-col gap-16 px-5 pt-24 pb-16`}>
       {header}
       <main className="flex flex-1 flex-col gap-16">{children}</main>
       {footer}
