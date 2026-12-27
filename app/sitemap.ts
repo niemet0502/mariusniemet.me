@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
     ...(SHOW_PROJECTS_PAGE ? [{ url: `${SITE_URL}/projects` }] : []),
     ...(SHOW_ABOUT_PAGE ? [{ url: `${SITE_URL}/about` }] : []),
+    { url: `${SITE_URL}/commonplace` },
     { url: `${SITE_URL}/contact` },
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,

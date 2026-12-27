@@ -8,10 +8,12 @@ export const SITE_HOST = new URL(SITE_URL).host
 
 // Pages that can be hidden while they're not ready. A hidden page is out of the
 // menu and the sitemap, and its address shows "not found". Set to true to show it.
-// Hiding Writing hides the /blog list only: articles stay readable from the home page.
+// Hiding Writings hides the /blog list only: articles stay readable from the home page.
 export const SHOW_WRITING_PAGE = true // /blog
-export const SHOW_PROJECTS_PAGE = true // /projects, text in content/projects.ts
+export const SHOW_PROJECTS_PAGE = true // /projects (Engineering): copy in content/engineering.ts and content/projects.ts
 export const SHOW_ABOUT_PAGE = true // /about, text in content/about.mdx
+// Hide the Projects list on /projects until the project entries are real.
+export const SHOW_ENGINEERING_PROJECTS = false
 
 export const site = {
   name: 'Marius Vincent',
@@ -32,7 +34,7 @@ export const site = {
   email: 'vincentmarius8@gmail.com',
 
   socials: [
-    { label: 'X', url: 'https://x.com/niemet0502' },
+    { label: 'X', url: 'https://x.com/mariusniemet05' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/marius-vincent-niemet-928b48182/' },
     { label: 'GitHub', url: 'https://github.com/niemet0502' },
   ],

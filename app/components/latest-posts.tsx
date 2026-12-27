@@ -10,7 +10,7 @@ export function LatestPosts({ posts, limit = 5 }: { posts: Post[]; limit?: numbe
     <section aria-labelledby="writing-heading" className="border-t border-line pt-12">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="writing-heading" className="section-title">
-          Writing
+          Writings
         </h2>
         {/* Links to the full list, unless that page is hidden (app/config.ts). */}
         {SHOW_WRITING_PAGE && (

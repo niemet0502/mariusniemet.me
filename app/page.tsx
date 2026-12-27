@@ -56,7 +56,7 @@ export default function Home() {
 
       <LatestPosts posts={posts} limit={5} />
 
-      {/* The Writing list ends with a line; without it, the music section draws its own. */}
+      {/* The Writings list ends with a line; without it, the music section draws its own. */}
       <Music separated={posts.length === 0} />
     </>
   )

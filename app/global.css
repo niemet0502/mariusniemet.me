@@ -72,7 +72,7 @@
   color: var(--color-label);
 }
 
-/* Home page section titles: "Right now", "Writing", "What I've been listening to". */
+/* Home page section titles: "Right now", "Writings", "What I've been listening to". */
 @utility section-title {
   font-size: 12px;
   font-weight: 500;

@@ -29,6 +29,9 @@ export default function StudioHome() {
           <span className="label">Local · content/posts</span>
         </div>
         <div className="flex items-center gap-5">
+          <Link href="/studio/commonplace" className="text-muted hover:text-ink">
+            Commonplace
+          </Link>
           <Link href={SHOW_WRITING_PAGE ? '/blog' : '/'} className="text-muted hover:text-ink">
             View site ↗
           </Link>

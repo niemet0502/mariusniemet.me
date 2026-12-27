@@ -30,11 +30,3 @@ export const collections: AboutCollection[] = [
     unit: 'books',
   },
 ]
-
-// TODO: Read these from the commonplace data once it exists.
-// For now: the placeholder count and one passage to feature on the About page.
-export const commonplace = {
-  count: 7,
-  featured:
-    'The world is full of magic things, patiently waiting for our senses to grow sharper.',
-}

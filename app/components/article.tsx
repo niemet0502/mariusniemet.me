@@ -16,7 +16,7 @@ export function Article({
 }) {
   const { title, publishedAt, tags, draft } = post.metadata
 
-  // Same numbering as the covers on the Writing page (oldest published is 1).
+  // Same numbering as the covers on the Writings page (oldest published is 1).
   // Drafts aren't numbered yet.
   const published = getBlogPosts()
   const index = published.findIndex((p) => p.slug === post.slug)

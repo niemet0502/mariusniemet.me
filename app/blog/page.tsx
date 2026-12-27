@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 const description = 'Notes on whatever I’m studying, building and thinking about.'
 
-export const metadata = SHOW_WRITING_PAGE ? pageMetadata('/blog', 'Writing', description) : {}
+export const metadata = SHOW_WRITING_PAGE ? pageMetadata('/blog', 'Writings', description) : {}
 
 export default function WritingPage() {
   if (!SHOW_WRITING_PAGE) notFound()
@@ -16,7 +16,7 @@ export default function WritingPage() {
 
   return (
     <section className="flex flex-col gap-8">
-      <PageHeader title="Writing">
+      <PageHeader title="Writings">
         <p>{description}</p>
       </PageHeader>
       {posts.length > 0 ? (

@@ -16,6 +16,9 @@ pnpm build   # production build (drafts hidden)
 | Intro text | `app/page.tsx` |
 | Posts | `content/posts/*.mdx` |
 | Post covers | `public/images/posts/` |
+| Commonplace passages | `content/commonplace/*.md` |
+| Engineering page copy | `content/engineering.ts` |
+| Projects list + previews | `content/projects.ts`, images in `public/images/projects/` |
 | Music tracks (placeholders) | `content/music.ts`, covers in `public/images/music/` |
 | Spotify TODO | `lib/music.ts` |
 | Share image design | `lib/og.tsx` |
@@ -62,7 +65,7 @@ Like Medium's draft links: in the studio, open the post and click **Create share
 link** in the sidebar. That adds a random `shareId` to the post's frontmatter;
 commit and deploy, and the draft is readable at `/s/<shareId>`.
 
-- Nothing links to it: it's not on the home page, the Writing page, the sitemap
+- Nothing links to it: it's not on the home page, the Writings page, the sitemap
   or RSS, and search engines are told not to index it.
 - Anyone with the link can read and forward it. **New link** replaces it,
   **Stop sharing** removes it (both after you deploy).
@@ -71,6 +74,34 @@ commit and deploy, and the draft is readable at `/s/<shareId>`.
 
 By hand: add `shareId: '<10 to 32 lowercase letters or digits>'` to the
 frontmatter, for example from `openssl rand -hex 8`.
+
+## Commonplace
+
+Passages live in `content/commonplace/*.md`, numbered by filename order.
+
+### In the studio
+
+Run `pnpm dev` and open <http://localhost:3000/studio/commonplace> (or click
+**Commonplace** in `/studio`). Add a source and quote, then edit the source,
+kind (`read` or `written`), theme, note and featured flag from the sidebar.
+Changes save automatically to the `.md` file; `⌘S` / `Ctrl+S` saves now.
+
+Marking one as **featured** sets `featured: true` in its frontmatter.
+
+### By hand
+
+Create the next numbered file, for example `content/commonplace/001-my-passage.md`:
+
+```md
+---
+kind: read            # read | written
+tag: life             # life | work | relationships
+source: "Author, Book title"
+note: "Optional: why it stayed with me."
+featured: false       # true = marked as featured
+---
+The passage itself. Blank lines become paragraphs.
+```
 
 ## Environment
 

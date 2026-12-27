@@ -9,7 +9,7 @@ export function Header() {
   const pathname = usePathname()
   const nav = [
     ...(SHOW_PROJECTS_PAGE ? [{ label: 'Engineering', href: '/projects' }] : []),
-    ...(SHOW_WRITING_PAGE ? [{ label: 'Writing', href: '/blog' }] : []),
+    ...(SHOW_WRITING_PAGE ? [{ label: 'Writings', href: '/blog' }] : []),
     ...(SHOW_ABOUT_PAGE ? [{ label: 'About', href: '/about' }] : []),
   ]
 
@@ -18,8 +18,8 @@ export function Header() {
       <Link href="/" className="font-bold tracking-[-0.01em] whitespace-nowrap">
         {site.shortName}.
       </Link>
-      <div className="flex items-center gap-3 sm:gap-6">
-        <nav className="flex gap-3 sm:gap-6">
+      <div className="flex items-center gap-2 sm:gap-6">
+        <nav className="flex gap-1 sm:gap-6">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`)

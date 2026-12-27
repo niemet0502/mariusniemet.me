@@ -16,7 +16,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle dark mode"
-      className="-m-1.5 cursor-pointer rounded-full p-1.5 text-ink transition-colors hover:text-muted"
+      className="-my-1.5 cursor-pointer rounded-full p-1.5 text-ink transition-colors hover:text-muted sm:-m-1.5"
     >
       <svg
         className="size-[18px] dark:hidden"
